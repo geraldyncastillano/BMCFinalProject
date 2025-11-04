@@ -7,11 +7,10 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 //3. Import the flutter_native_splash
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'screens/auth_wrapper.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/signup_screen.dart';
-
-
 
 void main() async {
   // 1. Preserve the splash screen
@@ -30,24 +29,21 @@ void main() async {
   FlutterNativeSplash.remove();
 }
 
-
-
-
-  class MyApp extends StatelessWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-  // 1. MaterialApp is the root of your app
-  return MaterialApp(
-  // 2. This removes the "Debug" banner
-  debugShowCheckedModeBanner: false,
-  title: 'Digital Comics Store',
-  theme: ThemeData(
-  primarySwatch: Colors.deepPurple,
-  ),
-  // 3. A simple placeholder for our home screen
-  home: const HomeScreen(),
-  );
+    // 1. MaterialApp is the root of your app
+    return MaterialApp(
+      // 2. This removes the "Debug" banner
+      debugShowCheckedModeBanner: false,
+      title: 'Digital Comics Store',
+      theme: ThemeData(
+        primarySwatch: Colors.deepPurple,
+      ),
+      // 3. Use the AuthWrapper to handle routing
+      home: const AuthWrapper(),
+    );
   }
-  }
+}
