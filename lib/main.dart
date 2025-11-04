@@ -7,8 +7,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 //3. Import the flutter_native_splash
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:ecommerce_app/screens/login_screen.dart';
-import 'package:ecommerce_app/screens/signup_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/signup_screen.dart';
 
 
 
@@ -41,15 +42,12 @@ void main() async {
   return MaterialApp(
   // 2. This removes the "Debug" banner
   debugShowCheckedModeBanner: false,
-  title: 'eCommerce App',
+  title: 'Digital Comics Store',
   theme: ThemeData(
   primarySwatch: Colors.deepPurple,
   ),
   // 3. A simple placeholder for our home screen
-  home: const LoginScreen(),
+  home: const HomeScreen(),
   );
   }
   }
-
-
-

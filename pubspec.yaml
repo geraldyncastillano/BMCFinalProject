@@ -1,5 +1,5 @@
 name: ecommerce_app
-description: "A new Flutter project."
+description: "A Flutter app for reading digital comics and manga."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -37,6 +37,7 @@ dependencies:
   firebase_core: ^4.2.1
   firebase_auth: ^6.1.2
   flutter_native_splash: ^2.4.7
+  http: ^1.2.1
 
 dev_dependencies:
   flutter_test:
@@ -108,4 +109,3 @@ flutter_native_splash:
   # Web: only supports `true` (boolean), no image/color override
 
   web: true
-

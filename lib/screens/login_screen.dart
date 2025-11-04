@@ -1,4 +1,4 @@
-import 'package:ecommerce_app/screens/signup_screen.dart';
+import 'signup_screen.dart';
 import 'package:flutter/material.dart';
 
 // 1. Create a StatefulWidget
@@ -33,7 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
     // 1. A Scaffold provides the basic screen structure
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Login'),
+        title: const Text('Log In'),
       ),
       // 2. SingleChildScrollView prevents the keyboard from
       //    causing a "pixel overflow" error
@@ -114,7 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       print('Password: ${_passwordController.text}');
                     }
                   },
-                  child: const Text('Login'),
+                  child: const Text("Let\'s Go!"),
                 ),
 
                 // 6. A spacer
@@ -130,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     );
                   },
-                  child: const Text("Don't have an account? Sign Up"),
+                  child: const Text("First time here? Sign up!"),
                 ),
 
               ],

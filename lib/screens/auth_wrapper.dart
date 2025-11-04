@@ -1,5 +1,5 @@
-import 'package:ecommerce_app/screens/home_screen.dart';
-import 'package:ecommerce_app/screens/login_screen.dart';
+import 'home_screen.dart';
+import 'login_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -9,7 +9,7 @@ class AuthWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 1. We use a StreamBuilder to listen for auth changes
-    return StreamBuilder<User?>(
+    return StreamBuilder<User?>( 
       // 2. This is the stream from Firebase
       stream: FirebaseAuth.instance.authStateChanges(),
 
