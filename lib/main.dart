@@ -1,31 +1,35 @@
-// This imports all the standard Material Design widgets
 import 'package:flutter/material.dart';
-
-// 1. Import the Firebase core package
 import 'package:firebase_core/firebase_core.dart';
-// 2. Import the auto-generated Firebase options file
 import 'firebase_options.dart';
-//3. Import the flutter_native_splash
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'screens/auth_wrapper.dart';
-import 'screens/home_screen.dart';
-import 'screens/login_screen.dart';
-import 'screens/signup_screen.dart';
+import 'package:ecommerce_app/screens/auth_wrapper.dart';
+import 'package:ecommerce_app/providers/cart_provider.dart'; // 1. ADD THIS
+import 'package:provider/provider.dart'; // 2. ADD THIS
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_fonts/google_fonts.dart'; // 1. ADD THIS IMPORT
+
+const Color kRichBlack = Color(0xFF1D1F24);
+const Color kBrown = Color(0xFF8B5E3C);  
+const Color kLightBrown = Color(0xFFD2B48C);
+const Color kOffWhite = Color(0xFFF8F4F0);
+
+
 
 void main() async {
-  // 1. Preserve the splash screen
+
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
-  // 2. Initialize Firebase (from Module 1)
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // 3. Run the app (from Module 1)
-  runApp(const MyApp());
-
-  // 4. Remove the splash screen after app is ready
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => CartProvider(),
+      child: const MyApp(),
+    ),
+  );
   FlutterNativeSplash.remove();
 }
 
@@ -34,16 +38,67 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 1. MaterialApp is the root of your app
     return MaterialApp(
-      // 2. This removes the "Debug" banner
       debugShowCheckedModeBanner: false,
-      title: 'Digital Comics Store',
+      title: 'Skincare & Cosmetics Shop',
+
       theme: ThemeData(
-        primarySwatch: Colors.deepPurple,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromARGB(255, 163, 26, 94),
+          brightness: Brightness.light,
+          primary: const Color.fromARGB(255, 163, 26, 94),
+          onPrimary: Colors.white,
+          secondary: const Color.fromARGB(255, 182, 78, 142),
+          background: Color.fromARGB(255, 238, 156, 74), 
+        ),
+        useMaterial3: true,
+        
+        scaffoldBackgroundColor:  Color.fromARGB(255, 238, 156, 74),
+
+        textTheme: GoogleFonts.latoTextTheme(
+          Theme.of(context).textTheme,
+        ),
+
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color.fromARGB(255, 163, 26, 94), 
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+
+        inputDecorationTheme: InputDecorationTheme(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey[400]!),
+          ),
+          labelStyle: TextStyle(color: const Color.fromARGB(255, 163, 26, 94).withOpacity(0.8)),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color:const Color.fromARGB(255, 163, 26, 94), width: 2.0),
+          ),
+        ),
+
+        cardTheme: CardThemeData(
+          elevation: 1,
+          color: Colors.white, 
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          clipBehavior: Clip.antiAlias, 
+        ),
+        
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white, 
+          foregroundColor: Color.fromARGB(255, 238, 156, 74),
+          elevation: 0, 
+          centerTitle: true,
+        ),
       ),
-      // 3. Use the AuthWrapper to handle routing
-      home: const AuthWrapper(),
+            home: const AuthWrapper(),
     );
   }
 }
